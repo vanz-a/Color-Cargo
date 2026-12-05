@@ -1,4 +1,4 @@
-# Color Cargo — V1.0
+# Color Cargo — V1.0.1
 
 An original, mobile-first hybrid-casual cargo sorting puzzle. Match cargo to trucks, manage a finite staging buffer, and unlock a cosmetic logistics fleet. Built in HTML5, CSS and modern JavaScript; no runtime dependencies, backend, account or paid service required.
 
@@ -23,6 +23,8 @@ The approved V1.0 design prioritizes a simple first interaction, satisfying visu
 ## Source layout
 
 - `index.html`, `style.css`: responsive user interface and original vector/CSS visual assets.
+- `src/appearance.js`: system theme preference and save migration.
+- `src/vehicle-art.js`: distinctive vehicle models and detailed loading bays.
 - `src/engine.js`: pure deterministic rules, booster actions and solver.
 - `src/levels.js`: fixed level data and validated seeded generation.
 - `src/app.js`: player state, menus, interaction, sound and local persistence.

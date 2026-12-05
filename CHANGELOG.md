@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — adaptive display and realistic fleet
+
+- Full-height responsive app shell, safe-area support, persistent navigation, adaptive desktop/landscape play layout, compact mobile controls.
+- Device-following light/dark appearance is the default, with optional manual light/dark overrides; legacy saves migrate appearance only.
+- Six distinct original vehicle silhouettes and detailed loading bay art, including truck cargo spaces and warehouse markings.
+- Updated PWA cache and unrestricted orientation; gameplay and saved progress are unchanged.
+
 ## 1.0.0 — first playable web prototype
 
 - Deterministic cargo sorting, active truck queue, auto-loading buffer and free retries.
