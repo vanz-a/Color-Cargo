@@ -71,3 +71,20 @@ dialog{max-height:calc(100% - 32px);overflow:auto}
 @media (display-mode:standalone){.app{max-width:1180px}body{padding:0}.app{border:0;border-radius:0}}
 @media (min-width:700px), (orientation:landscape) and (min-width:570px){.top{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}}
 @media (orientation:landscape) and (max-width:699px){.play-tools .boosters{grid-template-columns:repeat(3,minmax(0,1fr))}.play-tools .actions button{padding-inline:9px}}
+
+/* Dock choreography uses clipped SVG groups, not layout-moving elements. */
+.cargo-cover{visibility:hidden;transform-box:fill-box;transform-origin:50% 0}
+.dispatch-scene .departing .cargo-cover{visibility:visible;animation:secure-cargo var(--dispatch-duration,1600ms) ease-in-out both}
+.dispatch-scene .bay-shutter{animation:raise-bay var(--dispatch-duration,1600ms) ease-in-out both}
+.dispatch-scene .departing{animation:truck-out var(--dispatch-duration,1600ms) linear both}
+.dispatch-scene .arriving{animation:truck-in var(--dispatch-duration,1600ms) linear both}
+.dispatch-scene .arriving .cargo-cover{visibility:visible;animation:uncover-cargo var(--dispatch-duration,1600ms) ease-in-out both}
+.dispatch-scene .bay-signal{animation:dock-signal var(--dispatch-duration,1600ms) linear both}
+.dock-dispatch .dock-indicator{background:#64d6ac}
+.dock-dispatch .next-truck{color:var(--ink);font-weight:950}
+@keyframes secure-cargo{0%,6%{transform:scaleY(0)}22%,100%{transform:scaleY(1)}}
+@keyframes raise-bay{0%,20%{transform:translateY(0)}36%,78%{transform:translateY(-35px)}94%,100%{transform:translateY(0)}}
+@keyframes truck-out{0%,36%{transform:translateY(0);opacity:1}52%{opacity:1}65%,100%{transform:translateY(-116px);opacity:0}}
+@keyframes truck-in{0%,59%{transform:translateY(90px);opacity:0}60%{opacity:1}86%,100%{transform:translateY(0);opacity:1}}
+@keyframes uncover-cargo{0%,85%{transform:scaleY(1)}99%,100%{transform:scaleY(0)}}
+@keyframes dock-signal{0%,25%{fill:#eea94e}36%,85%{fill:#64d6ac}95%,100%{fill:#eea94e}}

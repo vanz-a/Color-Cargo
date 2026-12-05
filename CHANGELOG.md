@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 — animated dispatch cycle
+
+- Full trucks secure their cargo, garage shutters rise, trucks depart and queued replacements arrive before the shutter closes and cargo area reopens.
+- Multiple completed trucks from auto-loading or Express dispatch animate in queue order; simultaneous docks animate together.
+- A brief, skippable animation prevents accidental taps during a truck exchange; animation preference and system reduced motion are respected.
+- Saves, puzzle rules and rewards are unchanged; cached assets updated.
+
 ## 1.0.1 — adaptive display and realistic fleet
 
 - Full-height responsive app shell, safe-area support, persistent navigation, adaptive desktop/landscape play layout, compact mobile controls.
