@@ -29,14 +29,15 @@ function dockTruck(truck,color,id,role=''){
  const p=cleanColor(color),count=truck.capacity,loaded=count-truck.left;
  const col=count<=4?2:3,rows=Math.ceil(count/col),cellW=52/col,cellH=32/Math.max(1,rows);
  const slots=Array.from({length:count},(_,i)=>{const x=34+(i%col)*cellW,y=70+Math.floor(i/col)*cellH;return i<loaded?`<g><rect x="${x+1}" y="${y+1}" width="${cellW-2}" height="${cellH-2}" rx="1.8" fill="#d9ac66" stroke="#80663e"/><path d="M${x+2} ${y+4}h${cellW-4}" stroke="#f6d8a0" stroke-width="2"/><path d="M${x+cellW/2} ${y+2}v${cellH-4}" stroke="#9f7749" stroke-width="2"/></g>`:`<rect x="${x+1}" y="${y+1}" width="${cellW-2}" height="${cellH-2}" rx="2" fill="#172b35" fill-opacity=".27" stroke="#e3e9e8" stroke-opacity=".75" stroke-dasharray="2 2"/>`;}).join('');
- return `<g class="dock-vehicle ${role}"><defs><linearGradient id="${id}paint" x2="1" y2="1"><stop stop-color="${p}"/><stop offset=".52" stop-color="${p}"/><stop offset="1" stop-color="#43515a"/></linearGradient></defs>
+ const variant=Math.max(0,Math.min(5,count-2)),width=[.77,.88,.95,1,1.05,1.09][variant],length=[.76,.86,.94,1,1.06,1.11][variant];
+ return `<g class="dock-vehicle ${role}"><g transform="translate(60 112) scale(${width} ${length}) translate(-60 -112)"><defs><linearGradient id="${id}paint" x2="1" y2="1"><stop stop-color="${p}"/><stop offset=".52" stop-color="${p}"/><stop offset="1" stop-color="#43515a"/></linearGradient></defs>
  <rect x="27" y="53" width="70" height="68" rx="10" fill="#0e1921" opacity=".25"/><g fill="#141e26"><rect x="22" y="65" width="8" height="12" rx="3"/><rect x="90" y="65" width="8" height="12" rx="3"/><rect x="28" y="99" width="8" height="14" rx="3"/><rect x="84" y="99" width="8" height="14" rx="3"/></g>
- <rect x="28" y="51" width="64" height="59" rx="4" fill="url(#${id}paint)" stroke="#233640" stroke-width="1.7"/><rect x="32" y="63" width="56" height="42" rx="2" fill="#374750" stroke="#d2dadd" stroke-width="1.2"/><path d="M33 67h54M33 103h54" stroke="${p}" stroke-width="3"/>${slots}
- <rect x="35" y="48" width="50" height="15" rx="6" fill="${p}" stroke="#253741" stroke-width="1.4"/><rect x="40" y="51" width="40" height="5" rx="2" fill="#e1ebed" fill-opacity=".55"/><path d="M33 53h-7v6h7m54-6h7v6h-7" fill="#293943"/>
+ ${variant>=4?'<g fill="#12212a"><rect x="22" y="81" width="8" height="11" rx="3"/><rect x="90" y="81" width="8" height="11" rx="3"/></g>':''}<rect x="28" y="51" width="64" height="59" rx="${variant<=1?7:3}" fill="url(#${id}paint)" stroke="#233640" stroke-width="1.7"/><rect x="32" y="63" width="56" height="42" rx="2" fill="#374750" stroke="#d2dadd" stroke-width="1.2"/><path d="M33 67h54M33 103h54" stroke="${p}" stroke-width="3"/>${slots}
+ <rect x="35" y="48" width="50" height="15" rx="${variant<=2?7:3}" fill="${p}" stroke="#253741" stroke-width="1.4"/><rect x="40" y="51" width="40" height="5" rx="2" fill="#e1ebed" fill-opacity=".55"/><path d="M33 53h-7v6h7m54-6h7v6h-7" fill="#293943"/>
  <rect x="28" y="105" width="64" height="10" rx="2" fill="#283740"/><rect x="32" y="107" width="10" height="4" rx="1" fill="#ff6a5e"/><rect x="78" y="107" width="10" height="4" rx="1" fill="#ff6a5e"/><path d="M47 112h26" stroke="#b7c6cc" stroke-width="2"/>
  <g class="cargo-cover"><rect x="32" y="63" width="56" height="42" rx="2" fill="${p}" stroke="#263741" stroke-width="1.5"/><rect x="34" y="65" width="52" height="38" rx="1" fill="#c4d0d3" stroke="#536772"/>
  ${Array.from({length:7},(_,i)=>`<path d="M35 ${69+i*5}H85" stroke="#647681" stroke-width="1.1"/>`).join('')}
- <rect x="54" y="99" width="12" height="3" rx="1" fill="#314550"/></g></g>`;
+ <rect x="54" y="99" width="12" height="3" rx="1" fill="#314550"/></g></g></g>`;
 }
 export function dockArt(truck,color,index,cycle=null){
  const id='dock'+index;
@@ -46,7 +47,7 @@ export function dockArt(truck,color,index,cycle=null){
  <pattern id="${id}stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="9" height="9" fill="#e7b94d"/><rect width="4.5" height="9" fill="#35424a"/></pattern>
  <clipPath id="${id}doorClip"><rect x="27" y="10" width="66" height="35"/></clipPath>
  <clipPath id="${id}vehicleClip"><rect x="2" y="10" width="116" height="120"/></clipPath></defs>
- <rect x="2" y="2" width="116" height="45" rx="5" fill="var(--warehouse-wall)"/><path d="M3 9H117M3 20H117M3 31H117" stroke="var(--warehouse-line)" stroke-width=".8"/><rect x="21" y="6" width="78" height="43" rx="3" fill="#26343c"/>
+ <path d="M2 12L13 1H107L118 12V44H2Z" fill="#344955"/><rect x="2" y="10" width="116" height="37" rx="3" fill="var(--warehouse-wall)"/><path d="M5 10L15 2H105L115 10Z" fill="#738994"/><path d="M5 12H115" stroke="#e1ecee" stroke-opacity=".6" stroke-width="2"/><path d="M3 9H117M3 20H117M3 31H117" stroke="var(--warehouse-line)" stroke-width=".8"/><rect x="21" y="6" width="78" height="43" rx="3" fill="#26343c"/>
  <rect x="27" y="10" width="66" height="35" fill="#111d25"/>
  <path d="M29 12L43 26V44M91 12L77 26V44" stroke="#52646e" stroke-width="2" opacity=".65"/>
  <g clip-path="url(#${id}doorClip)"><g class="bay-shutter"><rect x="27" y="10" width="66" height="35" rx="1" fill="url(#${id}door)"/>

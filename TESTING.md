@@ -19,3 +19,9 @@
 - [ ] Verify Pages production link and mobile home-screen installation.
 
 Physical iOS and Android testing is outstanding. Actual ad, purchase and native distribution tests are outside V1.0.
+
+## V1.1 automated acceptance
+- [x] Color modifiers and priority rules; all 30 authored and 35 generated routes validated.
+- [x] Daily puzzle reproducibility and campaign isolation; stars, objective claims and inventory.
+- [x] Legacy save validation, bounded rotating backups, malformed save rejection and recovery.
+- [ ] Physical-device playtest of animated loading, audio, visual layout, optional simulated ad, and manual save recovery.

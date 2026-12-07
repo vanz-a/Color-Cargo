@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — routes, retention and recovery
+
+- Animated crate transfers, cargo-door and truck exchanges; capacity-based fleet types, improved layered warehouse art and synthesized mechanical loading, shutter and engine audio.
+- Locked crates (another lane must move), mystery cargo (reveals at the front), priority shipments (dispatch first when a matching truck is available), introduced at levels 6, 10 and 15. All authored and generated manifests are solver-validated.
+- Three-star route ratings, earned and purchasable booster inventory, four cosmetic distribution center stages, vehicle paint swatches and contextual three-level tutorial.
+- Daily puzzle separated from campaign progress, three daily goals and optional 4-second test-ad preview for a daily free booster; no commercial ads or purchases.
+- Legacy save migration, autosave, five rotating backups, corruption recovery, manual restoration and save-file export/import.
+
 ## 1.0.2 — animated dispatch cycle
 
 - Full trucks secure their cargo, garage shutters rise, trucks depart and queued replacements arrive before the shutter closes and cargo area reopens.

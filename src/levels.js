@@ -1,4 +1,4 @@
-import {validate} from './engine.js';
+import {validate,markCargo} from './engine.js?v=1.1.0';
 // Authored shipment manifests and lane orders. A letter represents a two-cargo
 // pair in the early stages; later digits allow hand-tuned truck capacities.
 const specs = [
@@ -37,6 +37,28 @@ function makeSpec(spec,i){const [name,manifest,order]=spec;const docks=manifest.
 for(const [c,n] of Object.entries(remaining))for(let k=0;k<n;k++)lanes[(k+i)%3]+=c;
 return {id:i+1,name,docks,lanes,challenge:(i+1)%5===0};}
 const tuned={15:'GGOOPPRR|PPRRBBYY|YBBOOGGY',18:'BBRRYYOO|YPPYGGOO|BBRRGGPP',20:'PRRGGOOPYY|PPYYBBRR|OOGGYYYYBB',24:'BBYYBBOORR|GGOORRYB|GG',25:'PPRRGGBBOOP|OOPPRBGG|YYGYY',27:'RRGGYYBB|RRPPOOGG|BBOOPPYY',29:'OOPPYYBB|PPRRGGBB|OGGOYYRR',30:'GGOOPPRRYYBBR|YBBRPPYROO|GGYYYYRRR'};
-export const LEVELS=specs.map(makeSpec).map(l=>tuned[l.id]?{...l,lanes:tuned[l.id].split('|')}:l);
+const BASE_LEVELS=specs.map(makeSpec).map(l=>tuned[l.id]?{...l,lanes:tuned[l.id].split('|')}:l);
+// Introduce one modifier at a time. Keep a solver-validated fallback for all routes.
+function decorate(level){
+ const kinds=level.id>=15?['locked','mystery','priority']:level.id>=10?['locked','mystery']:level.id>=6?['locked']:[];
+ let next={...level,lanes:[...level.lanes]};
+ // Use actual different vehicle capacities early, preserving each color manifest.
+ if(level.id>=4&&level.id<=20){
+  const docks=level.docks.map(q=>q.map(t=>[...t]));
+  const i=docks.findIndex(q=>q.some(t=>t[1]===4));
+  if(i>=0){const j=docks[i].findIndex(t=>t[1]===4),c=docks[i][j][0];docks[i].splice(j,1,[c,2],[c,2]);
+   const variant={...next,docks};if(validate(variant))next=variant;}
+ }for(const [j,kind] of kinds.entries()){
+  for(let attempt=0;attempt<9;attempt++){
+   const i=(level.id+j+attempt)%3, lane=next.lanes[i],pos=Math.min(lane.length-1,1+((level.id+j+attempt)%Math.max(1,lane.length-1)));
+   if(pos<1||!/[RBYGPO]/.test(lane[pos]))continue;
+   const lanes=[...next.lanes];lanes[i]=lane.slice(0,pos)+markCargo(lane[pos],kind)+lane.slice(pos+1);
+   const candidate={...next,lanes};if(validate(candidate)){next=candidate;break;}
+  }
+ }return next;
+}
+export const LEVELS=BASE_LEVELS.map(decorate);
 function rng(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};}
-export function getLevel(id){if(id<=30)return LEVELS[id-1];const rand=rng(id*7919);const palette='RBYGPO';for(let attempt=0;attempt<24;attempt++){const docks=Array.from({length:3},(_,i)=>Array.from({length:2+Number(id%5===0)},(_,j)=>[palette[(i+j*3+Math.floor(rand()*3))%6],3+Math.floor(rand()*3)]));const cargo=docks.flat().flatMap(([c,n])=>Array(n).fill(c));for(let i=cargo.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[cargo[i],cargo[j]]=[cargo[j],cargo[i]];}const lanes=['','',''];cargo.forEach((c,i)=>lanes[i%3]+=c);const l={id,name:'Open Road '+(id-30),docks,lanes,challenge:id%5===0};if(validate(l))return l;}const fallback=LEVELS[(id-1)%30];return {...fallback,id,name:'Open Road '+(id-30),challenge:id%5===0};}
+export function getLevel(id){if(id<=30)return LEVELS[id-1];const rand=rng(id*7919);const palette='RBYGPO';for(let attempt=0;attempt<24;attempt++){const docks=Array.from({length:3},(_,i)=>Array.from({length:2+Number(id%5===0)},(_,j)=>[palette[(i+j*2+Math.floor(rand()*6))%6],2+Math.floor(rand()*6)]));const cargo=docks.flat().flatMap(([c,n])=>Array(n).fill(c));for(let i=cargo.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[cargo[i],cargo[j]]=[cargo[j],cargo[i]];}const lanes=['','',''];cargo.forEach((c,i)=>lanes[i%3]+=c);const l={id,name:'Open Road '+(id-30),docks,lanes,challenge:id%5===0};if(validate(l))return decorate(l);}const fallback=LEVELS[(id-1)%30];return {...fallback,id,name:'Open Road '+(id-30),challenge:id%5===0};}
+
+export function dailyLevel(day){const seed=Number(day.replaceAll('-',''));return {...getLevel(31+seed%100000),name:'Daily dispatch · '+day,daily:day};}

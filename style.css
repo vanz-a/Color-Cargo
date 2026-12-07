@@ -88,3 +88,26 @@ dialog{max-height:calc(100% - 32px);overflow:auto}
 @keyframes truck-in{0%,59%{transform:translateY(90px);opacity:0}60%{opacity:1}86%,100%{transform:translateY(0);opacity:1}}
 @keyframes uncover-cargo{0%,85%{transform:scaleY(1)}99%,100%{transform:scaleY(0)}}
 @keyframes dock-signal{0%,25%{fill:#eea94e}36%,85%{fill:#64d6ac}95%,100%{fill:#eea94e}}
+
+/* V1.1: freight yard depth, loading feedback, daily goals and save recovery. */
+.yard{background:linear-gradient(155deg,#e0e9ea 0%,#c4d6da 48%,#a9bec5 100%)}
+.dark .yard{background:linear-gradient(155deg,#425b6a,#273f4c 60%,#203540)}
+.dock{box-shadow:inset 0 1px #ffffff75,0 3px 0 #8099a045}
+.truck-model{font-size:9px;line-height:1.2;color:var(--ink);font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cargo-tag{position:absolute;right:-2px;top:-4px;background:#172b36;color:#fff;border:1px solid #fff;font-size:10px;font-weight:950;border-radius:5px;padding:1px 3px;line-height:1.15}
+.kind-mystery{background:linear-gradient(140deg,#fff5,transparent),var(--cargo)}
+.kind-priority{border-color:#fff2a2!important;box-shadow:inset 0 -4px #0002,0 0 0 2px #f4a747}
+.flying-cargo{position:fixed;z-index:40;pointer-events:none;display:grid;place-items:center;background:linear-gradient(145deg,#fff5,transparent),var(--cargo);color:#243a48;border:2px solid #243a48;border-radius:8px;font-size:21px;font-weight:1000;box-shadow:0 5px 8px #0004}
+.goal,.backup-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;padding:8px 0;border-bottom:1px solid var(--edge)}
+.goal>div{flex:1;min-width:0}.goal strong,.goal small{display:block;font-size:12px}.goal small,.backup-row small{color:var(--muted);font-size:11px}.goal progress,.ad-progress{width:100%;accent-color:#27b78e;height:10px}.goal button,.backup-row button{flex:none;min-height:42px}.daily-panel>.primary{width:100%;margin-top:7px}
+.depot-preview{background:linear-gradient(#b7d6e2 0 45%,#8eafb6 45%);border-radius:12px;padding:20px 14px 12px;text-align:center;overflow:hidden}
+.depot-roof{height:25px;background:linear-gradient(160deg,#869aa3,#354f5c);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.depot-building{display:flex;gap:5px;background:linear-gradient(#a6b7bd,#637981);padding:12px 8px;box-shadow:0 5px #253b46}
+.depot-building i{flex:1;min-width:0;font-style:normal;background:repeating-linear-gradient(#687e89 0 5px,#394e59 5px 6px);padding:13px 0;font-size:11px;color:#fff;border:2px solid #2d434e}
+.depot-preview p{font-weight:900!important;color:#203843!important;margin:9px 0 0!important}
+.depot-1 .depot-roof,.depot-1 .dock-label{border-top:3px solid #2bbd92}.depot-2 .depot-roof,.depot-2 .dock-label{border-top:3px solid #4baaf8}.depot-3 .depot-roof,.depot-3 .dock-label{border-top:3px solid #f6c34c}
+.depot-2 .dock,.depot-3 .dock{box-shadow:inset 0 0 0 2px #ffffff30,0 3px 0 #25394740}
+.depot-3 .yard-label{color:#a47a29}.dark .depot-3 .yard-label{color:#f6c34c}
+.setting input[type=file]{width:55%;height:auto;font-size:11px;min-width:0}
+@media(max-width:359px){.truck-model{font-size:8px}.cargo-tag{font-size:8px}.goal button{padding-inline:9px}}
+.shop-row .shop-price{flex:none;display:grid;gap:4px;text-align:right}.shop-price button{font-size:11px;padding:7px 8px;min-height:38px;white-space:nowrap}
