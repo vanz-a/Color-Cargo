@@ -1,4 +1,4 @@
-import {COLORS,colorOf} from './engine.js?v=1.1.0';
+import {COLORS,colorOf} from './engine.js?v=1.2.0';
 export const SAVE_KEY='color-cargo-v1',BACKUP_KEY=SAVE_KEY+'-backups';
 const integer=(x,min=0)=>Number.isSafeInteger(x)&&x>=min;
 function validState(s){
@@ -20,11 +20,15 @@ export function validSave(s){return s?.version===1&&integer(s.coins)&&integer(s.
 function parse(raw){try{return JSON.parse(raw)}catch{return null}}
 export function backups(storage){try{const a=parse(storage.getItem(BACKUP_KEY));return Array.isArray(a)?a.filter(x=>integer(x.at)&&validSave(x.save)).slice(0,5):[];}catch{return []}}
 export function readSave(storage){try{const s=parse(storage.getItem(SAVE_KEY));if(validSave(s))return {save:s,recovered:false};}catch{}const backup=backups(storage)[0];return {save:backup?.save||null,recovered:!!backup};}
+const lastBackup=new WeakMap();
 export function writeSave(storage,save,{force=false,now=Date.now()}={}){
  if(!validSave(save))return false;try{
  storage.setItem(SAVE_KEY,JSON.stringify(save));
- const existing=backups(storage);if(force||!existing.length||now-existing[0].at>=300000){
-  try{storage.setItem(BACKUP_KEY,JSON.stringify([{at:now,save},...existing].slice(0,5)));}catch{/* primary remains safe */}
- }return true;}catch{return false}
+ const last=lastBackup.get(storage);
+ if(!force&&now>=last&&now-last<300000)return true;
+ const existing=backups(storage);
+ if(force||!existing.length||now<existing[0].at||now-existing[0].at>=300000){
+  try{storage.setItem(BACKUP_KEY,JSON.stringify([{at:now,save},...existing].slice(0,5)));lastBackup.set(storage,now);}catch{return !force}
+ }else lastBackup.set(storage,existing[0].at);return true;}catch{return false}
 }
 export function restoreBackup(storage,index){const b=backups(storage)[index];return b?JSON.parse(JSON.stringify(b.save)):null;}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — Waterfront terminal
+
+- Tap again during crate transfers. Each bay animates independently, with a standard 960 ms exchange. A new load at that bay advances the animation to the current truck.
+- See the active three-star target and ask for a free, solver-checked hint. All 30 authored routes can earn three stars. Existing scores remain intact.
+- See daily progress on the completion screen and find rewards in Routes. Unlimited retries and optional tools remain available.
+- New day and night harbor, illuminated docks, cargo highlights, fleet showcase, responsive controls and reduced-motion support.
+- Retain the existing save key, sync every move, avoid decoding five backups per tap and validate authored levels on demand.
+
 ## 1.1.0 — routes, retention and recovery
 
 - Animated crate transfers, cargo-door and truck exchanges; capacity-based fleet types, improved layered warehouse art and synthesized mechanical loading, shutter and engine audio.

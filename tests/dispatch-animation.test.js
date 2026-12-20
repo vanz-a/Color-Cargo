@@ -45,5 +45,5 @@ test('all 30 solved routes produce one visual departure per truck and no rule ch
   assert.equal(status(state),'win');
   assert.equal(departures,level.docks.flat().length);
  }
- assert.equal(cycleDuration(1),1600);assert.equal(cycleDuration(2),1600);assert.equal(cycleDuration(4),800);
+ assert.equal(cycleDuration(1),960);assert.equal(cycleDuration(2),960);assert.equal(cycleDuration(4),540);
 });

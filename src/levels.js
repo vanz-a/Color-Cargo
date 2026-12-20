@@ -1,4 +1,4 @@
-import {validate,markCargo} from './engine.js?v=1.1.0';
+import {validate,markCargo} from './engine.js?v=1.2.0';
 // Authored shipment manifests and lane orders. A letter represents a two-cargo
 // pair in the early stages; later digits allow hand-tuned truck capacities.
 const specs = [
@@ -57,7 +57,12 @@ function decorate(level){
   }
  }return next;
 }
-export const LEVELS=BASE_LEVELS.map(decorate);
+// Decorate only routes a player opens. Validation stays identical to 1.1.
+export const LEVELS=BASE_LEVELS.slice();
+BASE_LEVELS.forEach((base,i)=>{
+ let cached;
+ Object.defineProperty(LEVELS,i,{enumerable:true,get:()=>cached??=decorate(base)});
+});
 function rng(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};}
 export function getLevel(id){if(id<=30)return LEVELS[id-1];const rand=rng(id*7919);const palette='RBYGPO';for(let attempt=0;attempt<24;attempt++){const docks=Array.from({length:3},(_,i)=>Array.from({length:2+Number(id%5===0)},(_,j)=>[palette[(i+j*2+Math.floor(rand()*6))%6],2+Math.floor(rand()*6)]));const cargo=docks.flat().flatMap(([c,n])=>Array(n).fill(c));for(let i=cargo.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[cargo[i],cargo[j]]=[cargo[j],cargo[i]];}const lanes=['','',''];cargo.forEach((c,i)=>lanes[i%3]+=c);const l={id,name:'Open Road '+(id-30),docks,lanes,challenge:id%5===0};if(validate(l))return decorate(l);}const fallback=LEVELS[(id-1)%30];return {...fallback,id,name:'Open Road '+(id-30),challenge:id%5===0};}
 

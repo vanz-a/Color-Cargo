@@ -10,4 +10,4 @@ export function dispatchCycles(before,after){
   }));
  });
 }
-export const cycleDuration=maxCycles=>Math.max(680,Math.min(1600,Math.round(3200/Math.max(1,maxCycles))));
+export const cycleDuration=maxCycles=>Math.max(540,Math.min(960,Math.round(1920/Math.max(1,maxCycles))));
