@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — VANZA identity
+
+- New Color Cargo mark for the header, browser, iPhone and Android. Dedicated maskable artwork and a fresh offline cache preserve the existing app identity and saves.
+
 ## 1.2.0 — Waterfront terminal
 
 - Tap again during crate transfers. Each bay animates independently, with a standard 960 ms exchange. A new load at that bay advances the animation to the current truck.

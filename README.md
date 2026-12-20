@@ -1,6 +1,8 @@
-# Color Cargo — V1.2.0
+# Color Cargo — V1.2.1
 
 An original, mobile-first hybrid-casual cargo sorting puzzle. Match cargo to trucks, manage a finite staging buffer, and unlock a cosmetic logistics fleet. Built in HTML5, CSS and modern JavaScript; no runtime dependencies, backend, account or paid service required.
+
+See the [VANZA style guide](VANZA.md) for the studio’s game icon and wordmark conventions.
 
 ## Play
 

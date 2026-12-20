@@ -51,8 +51,27 @@ test('all current module, stylesheet and offline cache URLs match',()=>{
  for(const [,asset] of worker.matchAll(/'\.\/([^']+)'/g))assert.ok(existsSync(asset.split('?')[0]),asset);
  for(const file of ['index.html','src/app.js','src/levels.js','src/progression.js','src/save-protection.js']){
   for(const [,url] of readFileSync(file,'utf8').matchAll(/['"](?:\.\/)?([\w./-]+\.(?:js|css)\?v=[\d.]+)['"]/g)){
-   if(url==='sw.js?v=1.2.0')continue;
+   if(url==='sw.js?v='+JSON.parse(readFileSync('package.json','utf8')).version)continue;
    assert.ok(worker.includes('./'+(file.startsWith('src/')?'src/':'')+url),url);
   }
  }
+});
+
+test('VANZA icons match launcher sizes and are available offline',()=>{
+ const html=readFileSync('index.html','utf8'),worker=readFileSync('sw.js','utf8');
+ const manifest=JSON.parse(readFileSync('manifest.webmanifest','utf8'));
+ const apple=html.match(/rel="apple-touch-icon" sizes="180x180" href="([^"]+)"/)[1];
+ assert.equal(manifest.id,'./');
+ assert.equal(manifest.start_url,'./');
+ assert.ok(manifest.icons.some(i=>i.purpose==='maskable'&&i.sizes==='512x512'));
+ const version=JSON.parse(readFileSync('package.json','utf8')).version;
+ for(const {src,sizes} of [...manifest.icons,{src:apple,sizes:'180x180'}]){
+  assert.ok(src.endsWith('?v='+version));
+  assert.ok(worker.includes('./'+src));
+  const png=readFileSync(src.split('?')[0]);
+  assert.equal(png.toString('ascii',1,4),'PNG');
+  assert.equal(png.readUInt32BE(16)+'x'+png.readUInt32BE(20),sizes);
+ }
+ assert.equal(html.split('icon.svg?v='+version).length,3);
+ assert.ok(worker.includes('./icon.svg?v='+version));
 });
