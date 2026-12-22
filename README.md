@@ -1,4 +1,4 @@
-# Color Cargo — V1.2.1
+# Chroma Depot — V1.2.2
 
 An original, mobile-first hybrid-casual cargo sorting puzzle. Match cargo to trucks, manage a finite staging buffer, and unlock a cosmetic logistics fleet. Built in HTML5, CSS and modern JavaScript; no runtime dependencies, backend, account or paid service required.
 
@@ -7,6 +7,10 @@ See the [VANZA style guide](VANZA.md) for the studio’s game icon and wordmark 
 ## Play
 
 The site is designed for GitHub Pages, served from the root of `main`. Once Pages is enabled, visit https://vanz-a.github.io/Color-Cargo/ . For local development, run `npm start` and open `http://localhost:8000/` (serve over HTTP rather than opening a file directly). Run `npm test` to validate the puzzle engine and levels.
+
+## Home Screen and save continuity
+
+This is the same game previously named Color Cargo. The site URL, manifest ID, start path, save key and backup format stay the same. Keep an installed copy with progress. If the old Home Screen icon remains after reopening online, first download the full save from Settings on that installed copy and verify the file in Files. Add the game from Safari again and check your level and coins. Import the file through Settings if needed. Keep the previous copy until you have confirmed the new one has your progress.
 
 ## Rules and scope
 
@@ -24,11 +28,11 @@ In 26 of the 30 original routes, no solution avoids the holding buffer. The old 
 
 ### Evidence and design choices
 
-- The [Cookie Cats experiment](https://diogomesquita.com/cookie-cats/) compared two progression gates. Day-seven retention was about 19.0% for level 30 and 18.2% for level 40. This is evidence that pacing can matter in a puzzle game. Color Cargo keeps its existing challenge cadence and free retries.
-- [Ascarza, Netzer and Runge](https://business.columbia.edu/faculty/research/personalized-game-design-improved-user-retention-and-monetization-freemium-games) found that reducing difficulty for players at risk of leaving improved engagement and retention. Color Cargo offers optional help on the same board, preserving the puzzle and the option to solve it independently.
+- The [Cookie Cats experiment](https://diogomesquita.com/cookie-cats/) compared two progression gates. Day-seven retention was about 19.0% for level 30 and 18.2% for level 40. This is evidence that pacing can matter in a puzzle game. Chroma Depot keeps its existing challenge cadence and free retries.
+- [Ascarza, Netzer and Runge](https://business.columbia.edu/faculty/research/personalized-game-design-improved-user-retention-and-monetization-freemium-games) found that reducing difficulty for players at risk of leaving improved engagement and retention. Chroma Depot offers optional help on the same board, preserving the puzzle and the option to solve it independently.
 - [GameRefinery](https://www.gamerefinery.com/event-spotlight-how-mobile-game-developers-can-boost-engagement-in-the-casual-puzzle-genre-with-competitive-1v1-events/) reports competitive events in about 75% of casual puzzle games in its US top-grossing 200 sample. That describes adoption. It does not establish the impact of daily puzzles. This release surfaces existing solo daily goals after a win without adding a competitive requirement.
 
-No retention lift has been measured for Color Cargo. Local event exports include hints, retries, wins and level starts. For a future opt-in playtest, compare first-three-route completion, retries per clear, and day-one and day-seven return rates in comparable cohorts. No remote tracking was added.
+No retention lift has been measured for Chroma Depot. Local event exports include hints, retries, wins and level starts. For a future opt-in playtest, compare first-three-route completion, retries per clear, and day-one and day-seven return rates in comparable cohorts. No remote tracking was added.
 
 ## Source layout
 

@@ -62,16 +62,28 @@ test('VANZA icons match launcher sizes and are available offline',()=>{
  const manifest=JSON.parse(readFileSync('manifest.webmanifest','utf8'));
  const apple=html.match(/rel="apple-touch-icon" sizes="180x180" href="([^"]+)"/)[1];
  assert.equal(manifest.id,'./');
+ assert.equal(manifest.scope,'./');
+ assert.equal(manifest.display,'standalone');
+ assert.equal(manifest.name,'Chroma Depot');
+ assert.equal(manifest.short_name,manifest.name);
+ assert.ok(html.includes('<title>Chroma Depot</title>'));
+ assert.ok(html.includes('name="apple-mobile-web-app-title" content="Chroma Depot"'));
+ assert.ok(html.includes('name="application-name" content="Chroma Depot"'));
+ assert.ok(html.includes('CHROMA<span class="brand-accent"> DEPOT</span>'));
+ assert.ok(html.includes('src="'+apple+'"'));
+ assert.equal(apple.split('?')[0],'icons/chroma-depot-180.png');
+ const favicon=html.match(/rel="icon" href="([^"]+)"/)[1];
  assert.equal(manifest.start_url,'./');
  assert.ok(manifest.icons.some(i=>i.purpose==='maskable'&&i.sizes==='512x512'));
  const version=JSON.parse(readFileSync('package.json','utf8')).version;
- for(const {src,sizes} of [...manifest.icons,{src:apple,sizes:'180x180'}]){
+ for(const {src,sizes} of [...manifest.icons,{src:apple,sizes:'180x180'},{src:favicon,sizes:'64x64'}]){
   assert.ok(src.endsWith('?v='+version));
   assert.ok(worker.includes('./'+src));
   const png=readFileSync(src.split('?')[0]);
   assert.equal(png.toString('ascii',1,4),'PNG');
   assert.equal(png.readUInt32BE(16)+'x'+png.readUInt32BE(20),sizes);
  }
- assert.equal(html.split('icon.svg?v='+version).length,3);
- assert.ok(worker.includes('./icon.svg?v='+version));
+ assert.ok(html.includes('href="manifest.webmanifest?v='+version+'"'));
+ assert.ok(worker.includes('./manifest.webmanifest?v='+version));
+ assert.equal(readFileSync('apple-touch-icon.png').compare(readFileSync(apple.split('?')[0])),0);
 });

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 — Chroma Depot
+
+- Renamed the game, launcher artwork, default company and exported save files. Custom company names and previous saves remain compatible.
+- Added iPhone title metadata and fresh icon paths. Kept the published URL, app identity and service worker scope.
+
 ## 1.2.1 — VANZA identity
 
 - New Color Cargo mark for the header, browser, iPhone and Android. Dedicated maskable artwork and a fresh offline cache preserve the existing app identity and saves.

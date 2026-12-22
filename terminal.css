@@ -18,9 +18,9 @@ button:focus-visible{outline:3px solid #00beff;outline-offset:1px}
 .glyph{display:inline-block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .top,.nav{background:var(--nav);color:#adc4dd}
 .top{background:#06132b;color:white;padding-block:calc(5px + env(safe-area-inset-top)) 5px}
-.brand{font-size:clamp(16px,4.8vw,22px);font-weight:950;letter-spacing:-.9px;transform:skew(-8deg)}
+.brand{font-size:clamp(14px,4.5vw,22px);font-weight:950;letter-spacing:-.9px;transform:skew(-8deg)}
 .brand-accent{color:#47dcff;text-shadow:0 0 16px #43c4ff64}
-.brand small{display:none}.brand img{display:block;flex:none;width:40px;height:40px;transform:skew(8deg);margin-inline:-3px}
+.brand small{display:none}.brand img{display:block;flex:none;width:40px;height:40px;transform:skew(8deg);margin-inline:-3px;border-radius:23%}
 .coins,.icon-btn,.daily-link,.goal-link,.advice button{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:800}
 .coins,.icon-btn{background:#10203acc;border:1px solid #41587a;border-radius:13px;color:#fff}
 .coins{font-size:13px;height:38px}.coins span{font-size:18px;color:#ffcf52}
