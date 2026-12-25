@@ -1,0 +1,61 @@
+{
+  "revision": 1,
+  "featured": "peck-hour",
+  "retired": [],
+  "games": [
+    {
+      "id": "chroma",
+      "name": "Chroma Depot",
+      "genre": "Puzzle",
+      "url": "https://vanz-a.github.io/Color-Cargo/",
+      "art": "chroma",
+      "blurb": "Match crates to trucks, keep the belts moving and clear every dock.",
+      "package": ""
+    },
+    {
+      "id": "siege",
+      "name": "Siege of Eons",
+      "genre": "Strategy",
+      "url": "https://vanz-a.github.io/Project-Emberwake/",
+      "art": "siege",
+      "blurb": "Build an army, advance through the ages and break the Thornveil defenses.",
+      "package": ""
+    },
+    {
+      "id": "landscaping",
+      "name": "Cloverwick Landscaping Tycoon",
+      "genre": "Tycoon",
+      "url": "https://vanz-a.github.io/Crossroads-landscaping-tycoon/",
+      "art": "landscaping",
+      "blurb": "Mow your first lawn, hire a crew and grow a landscaping company.",
+      "package": "com.vanza.crossroadslandscaping"
+    },
+    {
+      "id": "shatter",
+      "name": "Shatter Relay",
+      "genre": "Arcade",
+      "url": "https://arcfall-7k3q.tinklingcoin16.chatgpt.site/",
+      "art": "shatter",
+      "blurb": "Aim each bounce, unlock weapons and shatter the last block.",
+      "package": ""
+    },
+    {
+      "id": "rental",
+      "name": "Cloverwick Rental Tycoon",
+      "genre": "Tycoon",
+      "url": "https://cloverwick-rental-tycoon.tinklingcoin16.chatgpt.site/",
+      "art": "rental",
+      "blurb": "Buy your first car and keep a six-bay rental branch running through every return.",
+      "package": ""
+    },
+    {
+      "id": "peck-hour",
+      "name": "Peck Hour Traffic",
+      "genre": "Arcade",
+      "url": "https://vanza-chicken-crossing.tinklingcoin16.chatgpt.site/",
+      "art": "peck-hour",
+      "blurb": "Dodge traffic, beat the trains and see how far one chicken can go.",
+      "package": ""
+    }
+  ]
+}
