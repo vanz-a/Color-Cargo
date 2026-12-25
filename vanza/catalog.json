@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "featured": "peck-hour",
   "retired": [],
   "games": [
@@ -45,7 +45,7 @@
       "genre": "Tycoon",
       "url": "https://cloverwick-rental-tycoon.tinklingcoin16.chatgpt.site/",
       "art": "rental",
-      "blurb": "Buy your first car and keep a six-bay rental branch running through every return.",
+      "blurb": "Buy cars, rent them out and get each return ready for the next customer.",
       "package": ""
     },
     {
@@ -57,5 +57,6 @@
       "blurb": "Dodge traffic, beat the trains and see how far one chicken can go.",
       "package": ""
     }
-  ]
+  ],
+  "releases": {}
 }
