@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07152e">
+<link rel="icon" type="image/png" href="./icons/chroma-depot-180.png?v=1.3.0">
+<title>Chroma Depot · iPhone playtest · V1.3.0</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f8ff;--soft:#bbcade;--cyan:#65e8ff;--aqua:#65ffda;--orange:#ffb661;--red:#ffa39f;--line:#29466c;--base:#061128;--panel:#102545;--inset:#091a35;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.43;-webkit-text-size-adjust:100%;font-size:16px;color:var(--ink);background:var(--base)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 620px 390px at 50% 0,#1a5d8c8c,transparent),var(--base);min-height:100vh}
+main{max-width:710px;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:auto}
+header,.flex,.identity,summary,.stats,.actions,.meter{display:flex;align-items:center;gap:12px}header{justify-content:space-between;gap:8px}header img{width:51px;height:51px;border-radius:13px;box-shadow:0 0 0 1px #fff2,0 4px 16px #0003}
+.kicker,.over{letter-spacing:.14em;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--cyan)}
+.identity strong{display:block;font-size:15px;line-height:1.18;letter-spacing:-.02em}.identity{gap:10px}
+.build{background:#ff922512;color:var(--orange);padding:5px 8px;border-radius:7px;font-size:12px;font-weight:800;border:1px solid #ff913455;white-space:nowrap}
+h1,h2,h3,p{margin:0}h1{font-weight:850;font-size:clamp(29px,7vw,38px);letter-spacing:-.045em;line-height:1.07;margin:24px 0 8px}h2{font-size:21px;letter-spacing:-.025em}h3{font-size:16px;line-height:1.28;font-weight:750;letter-spacing:-.012em}
+p{color:var(--soft);font-size:15px}strong{color:var(--ink)}.small{font-size:13px}
+.meter{z-index:5;position:sticky;top:env(safe-area-inset-top,0px);padding:13px 0 12px;gap:10px;margin-top:5px;background:linear-gradient(#0b2040 85%,#0b2040f5);box-shadow:0 1px #293d50,0 12px 20px -18px #000;isolation:isolate}
+.meter:before{content:"";position:absolute;inset:0 -16px;background:inherit;z-index:-1}
+.grow{flex:1;min-width:0}.stats{font-variant-numeric:tabular-nums;font-size:13px;gap:0;justify-content:space-between;font-weight:700;line-height:1.1}
+#passed{color:var(--cyan)}#failed{color:var(--red)}#left{color:var(--soft)}
+.track{display:flex;height:7px;border-radius:8px;overflow:hidden;background:#31465c;margin-top:8px}
+#win{background:linear-gradient(90deg,var(--cyan),var(--aqua))}#loss{background:#f08a83}
+a,button,summary,label{touch-action:manipulation}button,a.action{font:inherit;font-size:14px;display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:8px 12px;text-align:center;background:#21364b;border:1px solid #45617c;border-radius:11px;color:#e7f2ff;font-weight:700;cursor:pointer;text-decoration:none}
+a.action{font-size:13px;background:#192f45;border-color:#37516a;color:#ebf4ff}
+a.action svg,.arrow{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input,textarea{display:block;margin-top:6px;min-height:44px;width:100%;border:1px solid #435a71;color:var(--ink);background:var(--inset);border-radius:10px;font:inherit;font-weight:450;padding:10px 11px;font-size:16px}input::placeholder,textarea::placeholder{color:#8fa4bb}
+textarea{resize:vertical;min-height:85px}label{font-size:14px;color:var(--soft);font-weight:650}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.hint{border-left:3px solid var(--orange);padding:0 0 0 12px;margin:18px 0;font-size:14px}
+.hint strong{color:var(--orange)}.fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}.fields label{min-width:0}
+#saveState{margin:8px 0 20px;color:var(--soft)}#saveState.problem{color:var(--orange)}
+details.group{border-radius:16px;border:1px solid var(--line);background:var(--panel);margin-top:11px}
+summary{list-style:none;cursor:pointer;user-select:none;padding:16px 13px;gap:10px}summary::-webkit-details-marker{display:none}
+.num{font-variant-numeric:tabular-nums;color:var(--cyan);font-size:12px;letter-spacing:.02em;font-weight:800}
+.groupTitle{font-weight:750;letter-spacing:-.02em;flex:1;font-size:17px;line-height:1.19}.count{font-size:13px;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;color:var(--soft)}
+.count.pass{color:var(--cyan)}.count.fail{color:var(--red)}.arrow{color:var(--soft);width:14px;flex-shrink:0}details[open]>summary .arrow{transform:rotate(180deg)}
+.check{padding:17px 14px;border-top:1px solid var(--line);scroll-margin-top:84px}
+.check h3{display:flex;gap:9px}.check h3:before{width:8px;height:8px;border-radius:50%;align-self:flex-start;margin-top:6px;flex:none;content:"";box-shadow:0 0 0 1px #7690a8}
+.check[data-result=pass] h3:before{background:var(--cyan);box-shadow:none}.check[data-result=fail] h3:before{background:var(--red);box-shadow:none}
+.check p{margin:7px 0 12px}.check p strong{font-weight:650}
+.choices{display:grid;grid-template-columns:1fr .9fr 1.22fr;gap:5px;padding:4px;background:#091832;border-radius:12px}
+.choices button{padding:6px 2px;color:var(--soft);border:1px solid transparent;border-radius:9px;background:transparent;font-weight:650;font-size:14px}
+.choices [aria-pressed=true]{background:#243b52;color:var(--ink)}.choices [data-value=pass][aria-pressed=true]{color:#061831;background:var(--cyan)}
+.choices [data-value=fail][aria-pressed=true]{color:#461c22;background:var(--red)}
+.check label{display:block;margin-top:12px}.check label[hidden]{display:none}
+#results{margin:26px 0 12px;scroll-margin-top:84px}#results p{margin:7px 0 14px}#results label{display:block;margin-top:14px}.actions{gap:8px;margin-top:12px}.actions button{flex:1;font-size:15px;font-weight:750;min-height:48px}
+button.primary{background:linear-gradient(105deg,var(--cyan),var(--aqua));color:#061831;border:0}
+#preview{min-height:185px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap}#feedback{color:var(--orange);min-height:20px}#results .end{justify-content:space-between;gap:8px}#results .end a{color:var(--cyan);font-size:14px;display:flex;align-items:center;min-height:44px}
+button:active,a:active{filter:brightness(.86)}
+[hidden]{display:none!important}
+@media(max-width:369px){.identity strong{font-size:14px}.identity img{width:44px;height:44px}.kicker{letter-spacing:.08em}.stats{font-size:12px}.meter a.action{font-size:12px;padding:6px 8px}.meter a.action svg{display:none}.actions button{font-size:14px;padding:7px}.check{padding:15px 11px}.choices button{font-size:13px}.groupTitle{font-size:16px}.build{font-size:11px}summary{gap:8px}}
+@media(max-height:430px){.meter{position:relative}}
+@media(min-width:600px){.check{padding:20px}.check h3{font-size:18px}.check p{font-size:16px}.stats{font-size:14px}summary{padding:18px 20px}.groupTitle{font-size:19px}.choices{max-width:365px}}
+.identity strong{font-size:18px;font-weight:850;font-style:italic;letter-spacing:-.035em}
+.identity strong span{color:var(--orange)}
+.meter:before{top:calc(-1 * env(safe-area-inset-top,0px))}
+.check,#results{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+.group[open] summary{border-radius:15px 15px 0 0;background:linear-gradient(95deg,#17426785,#12234520)}
+.check p{overflow-wrap:anywhere}
+.seq{display:block;color:var(--cyan);background:#071934;border:1px solid #26496e;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:9px;padding:8px 10px;margin:9px 0}
+.num{font:800 13px ui-monospace,monospace}
+#groups .group:nth-child(6) .num{color:var(--orange)}
+@media(prefers-contrast:more){:root{--soft:#f4f8ff;--line:#7694b0}}
+@media(forced-colors:active){.choices [aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="identity"><img src="./icons/chroma-depot-180.png?v=1.3.0" width="51" height="51" alt=""><div><div class="kicker">VANZ-A</div><strong>CHROMA <span>DEPOT</span></strong></div></div>
+<div class="build">V1.3.0</div>
+</header>
+<h1>iPhone playtest</h1>
+<p>Keep this page in Safari. Play from your usual Home Screen icon and switch back here to log results. Safari can have a separate game save.</p>
+<div class="meter">
+<div class="grow">
+<div class="stats" role="status"><span id="passed">0 passed</span><span id="failed">0 failed</span><span id="left">0 left</span></div>
+<div class="track" aria-hidden="true"><div id="win"></div><div id="loss"></div></div>
+</div>
+<a class="action" href="#results">Report <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+</div>
+<p class="hint"><strong>Back up first.</strong> Keep the original app and its data. Never delete the icon, reset progress or clear website data to update. Leave unavailable checks on “Not tested.”</p>
+<div class="fields">
+<label>iPhone model<input id="device" autocomplete="off" placeholder="e.g. iPhone 15" maxlength="60"></label>
+<label>iOS version<input id="os" autocomplete="off" placeholder="e.g. 18.7" maxlength="30"></label>
+</div>
+<p class="small" id="saveState" role="status">Checklist results stay on this device.</p>
+<noscript>Enable JavaScript to use the interactive checklist.</noscript>
+<div id="groups"></div>
+<section id="results">
+<div class="over">VANZ-A · QA</div>
+<h2>Playtest report</h2>
+<p>For each failure, include the route, exact taps and what happened. Paste this report into the VANZ-A chat and attach a screenshot or recording if useful. Keep your save file private.</p>
+<label>Other notes<textarea id="notes" rows="3" maxlength="1500" placeholder="Home Screen or Safari, appearance, play time, any slowdowns…"></textarea></label>
+<label>Report preview<textarea id="preview" rows="9" readonly spellcheck="false"></textarea></label>
+<div class="actions"><button class="primary" type="button" id="copy">Copy results</button><button type="button" id="share">Share results</button></div>
+<p class="small" id="feedback" role="status"></p>
+<div class="flex end"><a href="#top">Back to top</a><button id="next" type="button">Next untested check</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const groups=[
+ ['Update & save safety',[
+ ['backup','Download your progress','Before updating, open the copy with your progress. Screenshot the board, coins and route map. In <strong>Settings → Save &amp; recovery</strong>, tap <strong>Download full save</strong>. Verify the save JSON in Files. Stop if it is missing.'],
+ ['update','Reopen online','Close the game in the app switcher. While online, reopen the same Home Screen icon. Check <strong>Settings</strong> for <strong>V1.3.0</strong>. If needed, close and reopen once more. Stop and report any older version. On V1.3.0, tap <strong>Check for updates</strong> and confirm it responds.'],
+ ['progress','Compare your progress','Check the icon and launch artwork. Compare your dispatch, lanes, buffer, coins, stars, owned tools, fleet and company with the previous session. If progress is missing, stop without playing or restoring. Keep the export.'],
+ ['snapshot','Create a local backup','Open <strong>Settings → Save &amp; recovery → Create backup now</strong>. Look for a new entry with the current time, highest level and coin total. Tap <strong>Restore → Cancel</strong>. Return to Play and confirm the board is unchanged.'],
+ ['interrupt','Interrupt a move','Load a crate. While it flies, switch apps and lock the phone briefly. Return and check that the move counted once. Repeat while a truck leaves, then close from the app switcher and relaunch. Check for missing cargo or a stuck dock.'],
+ ['offline','Relaunch offline','After V1.3.0 loads online, take a screenshot. Turn off Wi-Fi and cellular data. Close the app and reopen from Home Screen. The same board and artwork should load. Make a move and relaunch offline to verify it saved. Reconnect.']
+ ]],
+ ['Visuals & touch',[
+ ['board','Read the new board','On Play, check the harbor, dock labels, truck artwork, next truck, load counts and conveyor. Match the symbols on crates to docks without relying on color. Front crates, blocked crates and empty buffer spaces should be distinct.'],
+ ['orientation','Rotate and reach every control','Try Play, Routes, Company, Fleet, Shop and Settings upright and sideways. Scroll to the last item on each screen. Check the camera cutout, bottom gesture area, tool buttons and dialogs for cropped labels or missed taps.'],
+ ['appearance','Compare day and night','In <strong>Settings → Appearance</strong>, try Light and Dark. Compare dock labels, counters, badges and button text. Choose <strong>Match device</strong> and switch iPhone appearance. Check that the game follows and your board stays intact.'],
+ ['motion','Reduce motion and mute sound','Turn off <strong>Conveyor &amp; truck animations</strong> and <strong>Sound effects</strong>. Ship a crate and fill a truck. Counts should update without motion or sound. With game animations on, repeat with iPhone <strong>Accessibility → Motion → Reduce Motion</strong> on. Restore your preferences.'],
+ ['fleet','Inspect fleet and company','In Fleet, check all six vehicle illustrations and unlock labels. If available, equip a different truck and change paint. In Company, check the emblem and facility preview. Reopen and verify your choices. Dock colors and capacity still follow the route.']
+ ]],
+ ['Play & dispatch',[
+ ['hint','Check Hint and Pause','Finish any run you want to keep before picking another route. Start <strong>Routes → 1</strong>. Tap Hint. It should identify an available lane for free. Pause and tap a crate. Nothing should move until you resume.'],
+ ['rapid','Tap during truck departures','On route 1, dispatch four crates in one lane, then tap another lane as the first truck leaves. Watch the flight, shutter and departure. Each legal tap should count once. Check the shipped total, matching symbols and sound.'],
+ ['finish','Interrupt the last delivery','Note your coins. On the final crate, switch apps and return. Check the stars, shipped total and coin change. Close and reopen. The reward should count once. Replay with the same stars and check for zero extra coins.'],
+ ['drain','4 · Fresh Route','Start each numbered test on a fresh board with no boosters. Count lanes from top to bottom. <span class="seq">Top × 2 → Middle × 2 → Top × 2</span> Two mint crates should wait in the buffer, then load automatically. Expect <strong>6 shipped</strong> and an empty buffer.'],
+ ['full','5 · Rush Hour','Start route 5. <span class="seq">Top × 4 → Bottom × 3</span> The buffer should read <strong>5 / 5</strong>. Another bottom tap should be blocked. A matching top crate should still ship. Check the warning and make sure play continues.'],
+ ['jam','10 · Dock Lock','Start route 10. <span class="seq">Top × 3 → Middle × 4</span> Expect <strong>No moves left</strong>. Tap <strong>Free retry</strong>. Check the starting lane order, empty buffer and unchanged coins.']
+ ]],
+ ['Daily & rewards',[
+ ['daily','Return to your campaign','Take a screenshot partway through a campaign route. Open <strong>Routes → Play daily puzzle</strong>. Make two moves and relaunch. Verify the same daily board. Tap <strong>Campaign</strong> and compare with your screenshot.'],
+ ['goals','Claim a daily goal once','Under <strong>Routes → Daily objectives</strong>, finish a goal. Record your coins and tools. Claim the reward and relaunch. Check the listed amount, any Smart Sort reward and the Claimed label. It should stay unavailable for the day.'],
+ ['tools','Check toolkit costs','On a new route, check that Undo is unavailable before a move. If willing to spend an owned tool or coins, move once and use Undo. It should restore the board, consume one tool or the shown cost, and limit the run to one star.'],
+ ['sim','Try the optional reward','In <strong>Shop → Watch test ad</strong>, cancel once. Nothing should be granted. Replay the four-second simulation and claim one free Smart Sort. Reopen. Verify one extra Smart Sort and no second claim today.']
+ ]],
+ ['Later routes · if unlocked',[
+ ['double','16 · Double Drop','Start fresh without tools. <span class="seq">Bottom × 2 → Top × 5</span> The coral priority crate marked <strong>!</strong> must go next. Tap it. Verify <strong>6 shipped</strong> with two mint crates left in storage. Finish the route if possible.'],
+ ['uptown','18 · Uptown Delivery','Start fresh without tools. <span class="seq">Top × 5</span> Check that the full buffer and locked crate trigger a jam. Retry. Open with three middle taps and continue using Hint as needed. Watch for unexpected stalls and note your move order.'],
+ ['metro','27 · Metro Line','Start fresh without tools. <span class="seq">Top × 1 → Middle × 8 → Bottom × 4</span> The middle mystery crate should reveal at the front. Check the priority marker and automatic loading. Expect <strong>11 shipped</strong> and two blue crates in storage. Continue without boosters.']
+ ]],
+ ['Long play & recovery',[
+ ['session','Play for 20 minutes','Play several routes. Visit the fleet and shop, rotate and switch apps between dispatches. Watch for dropped taps, slower animation, sound glitches or unusual heat. Note how long you played. Reopen to confirm progress.'],
+ ['restore','Verify an export on a test copy','Only in a separate copy with disposable progress, download a test save, then make a move. Use <strong>Settings → Import save</strong> and select that JSON. Confirm the details, tap <strong>Restore this save</strong> and relaunch. Compare with the exported board and coins. Skip on your main copy.'],
+ ['warning','If a save warning appears','Do not create a storage problem. If a warning appears naturally, stop playing. Tap <strong>Export</strong> immediately and verify the file in Files. Keep the game open. Once space is available, tap <strong>Retry save</strong>. Confirm the warning clears before reopening. Note whether the save or only the backup failed.']
+ ]]
+];
+const $=id=>document.getElementById(id), key='chroma-depot:iphone-checklist:1.3.0';
+const parts=[], fields=['device','os','notes'];
+let stored={};
+try { const obj=JSON.parse(localStorage.getItem(key)||'{}'); if(obj&&typeof obj==='object')stored=obj } catch {}
+for (const name of fields) $(name).value=typeof stored[name]==='string'?stored[name].slice(0,$(name).maxLength):'';
+function make(tag,cls,parent,content){
+ const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;parent.appendChild(el);return el
+}
+const labels={pass:'Pass',fail:'Fail',na:'Not tested'};
+const sections=groups.map(([title,tests],index)=>{
+ const group=make('details','group',$('groups')),summary=make('summary','',group);
+ make('span','num',summary,'0'+(index+1));make('span','groupTitle',summary,title);
+ const count=make('span','count',summary);
+ summary.insertAdjacentHTML('beforeend','<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>');
+ const rows=tests.map(([id,name,body])=>{
+  const row=make('div','check',group);row.dataset.result=['pass','fail'].includes(stored[id])?stored[id]:'na';
+  const heading=make('h3','',row,name);heading.id='check-'+id;heading.tabIndex=-1;
+  make('p','',row).innerHTML=body;
+  const status=make('div','choices',row);status.setAttribute('role','group');status.setAttribute('aria-labelledby',heading.id);
+  for(const [value,text] of Object.entries(labels)){
+   const b=make('button','',status,text);b.type='button';b.dataset.value=value;
+   b.addEventListener('click',()=>{row.dataset.result=value;refresh()});
+  }
+  const lab=make('label','',row,'What went wrong?');const reason=make('textarea','',lab);
+  reason.rows=2;reason.maxLength=500;reason.placeholder='Route, steps and actual result…';reason.value=typeof stored[id+'Note']==='string'?stored[id+'Note'].slice(0,500):'';
+  const result={id,row,heading,group,name,reason,lab,status};parts.push(result);return result;
+ });
+ return {title,group,count,rows}
+});
+function refresh(){
+ const data={};for(const name of fields)data[name]=$(name).value;
+ const report=['Chroma Depot · V1.3.0','iPhone playtest', (data.device.trim()||'Model unspecified')+' · iOS '+(data.os.trim()||'unspecified')];
+ let passed=0,failed=0;
+ for(const {title,rows,count} of sections){
+  let done=0,errors=0;report.push('',title);
+  for(const {row,status,reason,lab,id,name} of rows){
+   const v=row.dataset.result;data[id]=v;
+   for(const b of status.children)b.setAttribute('aria-pressed',String(b.dataset.value===v));
+   lab.hidden=v!=='fail';if(reason.value)data[id+'Note']=reason.value;
+   if(v==='pass'){done++;passed++}else if(v==='fail'){done++;errors++;failed++}
+   report.push(labels[v]+' — '+name+(v==='fail'&&reason.value.trim()?' · '+reason.value.trim():''));
+  }
+  count.textContent=done+' / '+rows.length;count.className='count'+(errors?' fail':done===rows.length?' pass':'');
+ }
+ const total=parts.length,left=total-passed-failed;
+ $('passed').textContent=passed+' passed';$('failed').textContent=failed+' failed';$('left').textContent=left+' left';
+ $('win').style.width=passed*100/total+'%';$('loss').style.width=failed*100/total+'%';
+ report.splice(3,0,passed+' passed · '+failed+' failed · '+left+' not tested');
+ if(data.notes.trim())report.push('','Notes',data.notes.trim());
+ $('preview').value=report.join('\n');$('feedback').textContent='';
+ $('next').hidden=!left;
+ let saved=false;
+ try {localStorage.setItem(key,JSON.stringify(data));saved=true} catch {}
+ const message=saved?'Saved in this browser only. Copy results before leaving.':'Storage unavailable. Copy results before leaving this page.';
+ if($('saveState').textContent!==message)$('saveState').textContent=message;
+ $('saveState').classList.toggle('problem',!saved)
+}
+document.addEventListener('input',refresh);
+$('next').onclick=()=>{
+ const item=parts.find(p=>p.row.dataset.result==='na');if(!item)return;
+ item.group.open=true;item.heading.focus({preventScroll:true});item.row.scrollIntoView({block:'start'});
+};
+function manualCopy(){
+ $('preview').focus();$('preview').select();$('preview').setSelectionRange(0,$('preview').value.length);
+ $('feedback').textContent='Touch and hold the selected report, then tap Copy.'
+}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('preview').value);$('feedback').textContent='Copied. Paste the report in the development chat.'}
+ catch{manualCopy()}
+};
+if(typeof navigator.share!=='function')$('share').hidden=true;
+$('share').onclick=async()=>{
+ try{await navigator.share({title:'Chroma Depot playtest',text:$('preview').value});$('feedback').textContent='Share sheet closed.'}
+ catch(e){if(e.name!=='AbortError')manualCopy()}
+};
+refresh();
+(parts.find(p=>p.row.dataset.result==='na')||parts[0]).group.open=true;
+</script>
+</body>
+</html>

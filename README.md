@@ -1,4 +1,4 @@
-# Chroma Depot — V1.2.2
+# Chroma Depot — V1.3.0
 
 An original, mobile-first hybrid-casual cargo sorting puzzle. Match cargo to trucks, manage a finite staging buffer, and unlock a cosmetic logistics fleet. Built in HTML5, CSS and modern JavaScript; no runtime dependencies, backend, account or paid service required.
 
@@ -6,7 +6,7 @@ See the [VANZA style guide](VANZA.md) for the studio’s game icon and wordmark 
 
 ## Play
 
-The site is designed for GitHub Pages, served from the root of `main`. Once Pages is enabled, visit https://vanz-a.github.io/Color-Cargo/ . For local development, run `npm start` and open `http://localhost:8000/` (serve over HTTP rather than opening a file directly). Run `npm test` to validate the puzzle engine and levels.
+The site is designed for GitHub Pages, served from the root of `main`. [Play Chroma Depot](https://vanz-a.github.io/Color-Cargo/) or open the [iPhone playtest](https://vanz-a.github.io/Color-Cargo/iphone-test.html). For local development, run `npm start` and open `http://localhost:8000/` (serve over HTTP rather than opening a file directly). Run `npm test` to validate the puzzle engine and levels.
 
 ## Home Screen and save continuity
 

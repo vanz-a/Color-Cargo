@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — Chroma Depot
+
+- The harbor now switches between daylight and moonlight. New art covers the conveyors, crates, six fleet models, loading bays, shop, toolkit, rewards and menus. Shapes identify all six cargo colors.
+- The dispatch controls sit within thumb reach. Lane numbers correspond to hints, and the live star display follows storage use and booster penalties.
+- A failed save now shows Retry save and Export, including inside dialogs. The game distinguishes an unsaved move from a backup failure, checks imports and protects a save that another tab changed.
+- Settings includes a version check. The [iPhone playtest](iphone-test.html) records results separately from the game.
+- The existing app identity, icon, save keys, authored lane orders, reward values and simulated ad remain in place.
+
 ## 1.2.2 — Chroma Depot
 
 - Renamed the game, launcher artwork, default company and exported save files. Custom company names and previous saves remain compatible.

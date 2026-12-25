@@ -1,4 +1,4 @@
-import {validate,markCargo} from './engine.js?v=1.2.0';
+import {validate,markCargo} from './engine.js?v=1.3.0';
 // Authored shipment manifests and lane orders. A letter represents a two-cargo
 // pair in the early stages; later digits allow hand-tuned truck capacities.
 const specs = [

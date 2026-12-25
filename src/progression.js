@@ -1,4 +1,4 @@
-import {create,solve,tap} from './engine.js?v=1.2.0';
+import {create,solve,tap} from './engine.js?v=1.3.0';
 export const MODELS=['Delivery Mini','Pickup','Cargo Van','Box Truck','Heavy Truck','Semi Trailer'];
 export const truckModel=capacity=>MODELS[Math.max(0,Math.min(5,capacity-2))];
 export const CENTERS=[

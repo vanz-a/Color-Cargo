@@ -1,4 +1,12 @@
-# V1.0 acceptance checklist
+# V1.3.0 iPhone playtest
+
+Use the [27-check playtest](iphone-test.html) in Safari alongside the installed game. Start by downloading a full save from the copy that holds the progress. Leave unavailable checks marked **Not tested**. Record device and iOS versions, and include exact steps and a screenshot for any failure. Test imports only in a disposable copy.
+
+Run `npm test` for the puzzle, progression, graphics, offline asset list and save recovery suites. For an upgrade check, play V1.2.2 over HTTP on localhost or HTTPS, switch the same origin to V1.3.0, reopen online, and compare the company, tools, coins, daily board and campaign. Allow the new service worker to activate before testing offline. No physical device result is implied by the automated tests.
+
+## Earlier acceptance lists
+
+## V1.0 acceptance checklist
 
 ## Automated (`npm test`)
 
