@@ -1,15 +1,15 @@
 {
-  "revision": 3,
+  "revision": 4,
   "featured": "tidehaul",
   "retired": [],
   "games": [
     {
       "id": "tidehaul",
       "name": "Tidehaul",
-      "genre": "Tycoon",
+      "genre": "Idle Adventure",
       "url": "https://tidehaul.tinklingcoin16.chatgpt.site/",
       "art": "tidehaul",
-      "blurb": "Open island routes, ride the high tide and trade your way to Admiral.",
+      "blurb": "Watch your ship sail between islands, recruit a crew and find four relics to relight the lost beacon.",
       "package": ""
     },
     {
