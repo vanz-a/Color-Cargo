@@ -1,8 +1,17 @@
 {
-  "revision": 2,
-  "featured": "peck-hour",
+  "revision": 3,
+  "featured": "tidehaul",
   "retired": [],
   "games": [
+    {
+      "id": "tidehaul",
+      "name": "Tidehaul",
+      "genre": "Tycoon",
+      "url": "https://tidehaul.tinklingcoin16.chatgpt.site/",
+      "art": "tidehaul",
+      "blurb": "Open island routes, ride the high tide and trade your way to Admiral.",
+      "package": ""
+    },
     {
       "id": "chroma",
       "name": "Chroma Depot",
